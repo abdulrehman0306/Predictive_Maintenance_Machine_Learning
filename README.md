@@ -1,4 +1,4 @@
-# Predictive-maintenance-machine-learning
+# Predictive_Maintenance_Machine_Learning
 Machine learning project for predicting industrial machine failures using sensor and operational data.
 
 ## Project Overview
