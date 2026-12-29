@@ -34,14 +34,19 @@ Models Used:
 ## Model Evaluation
 Random Forest Performance:
 - Accuracy: 98%
-- ROC-AUC: 0.96
-- High recall for machine failure detection
+- ROC-AUC: 0.97
+- Finds 41 of the 68 failures in the test set (recall 60%), with 3 false alarms (precision 93%)
+
+Logistic Regression Performance:
+- Accuracy: 83%
+- ROC-AUC: 0.91
+- Finds 56 of the 68 failures (recall 82%), but with 336 false alarms (precision 14%)
 
 ## Key Insights
 - Only 3.39% of records represented machine failures, making the dataset highly imbalanced.
 - Failed machines showed significantly higher average torque and tool wear.
 - Torque, rotational speed, and tool wear were among the most influential features.
-- Random Forest outperformed Logistic Regression in detecting machine failures.
+- Random Forest has the better ROC-AUC and far fewer false alarms, but at the default threshold it misses 27 of 68 failures. Logistic Regression misses only 12.
 
 ## Business Impact
 This model can support predictive maintenance strategies by helping maintenance teams detect high-risk machines earlier, reduce unexpected downtime, and improve maintenance scheduling efficiency.
@@ -52,3 +57,11 @@ This model can support predictive maintenance strategies by helping maintenance 
 - Scikit-learn
 - Matplotlib
 - Jupyter Notebook
+
+## How to Run
+```bash
+pip install -r requirements.txt
+jupyter notebook Project_ML.ipynb
+```
+
+The results above are from scikit-learn 1.7.2, so this version is fixed in `requirements.txt`. With version 1.9.0 the same Random Forest finds 51 of the 68 failures, with 11 false alarms.
